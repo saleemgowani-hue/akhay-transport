@@ -196,7 +196,7 @@ def lr_pdf(d, C, copies=("",), qr=None):
         if num(d.get("rate")):
             T(1190, 728, rs(d["rate"]) + "/-", 31, B, INK, "c", 215)
             T(1190, 762, {"MT": "per ton", "KG": "per kg"}.get(d.get("runit"), "Fixed"), 23, B, INK, "c", 215)
-        T(1298, 789, "Advance", 19, al="r"); T(1298, 829, "Loading", 19, al="r"); T(1298, 869, "Kata", 19, al="r"); T(1298, 912, "Total", 19, al="r")
+        T(1298, 789, "Advance", 19, al="r"); T(1298, 829, "Loading", 19, al="r"); T(1298, 869, "Kata", 19, al="r"); T(1298, 916, "TOTAL", 27, B, al="r")
         for y in (762, 802, 842, 882):
             L(1306, y, 1553, y)
         has = bool(freight or load or adv or kata)
@@ -333,7 +333,7 @@ def bill_pdf(b, C, copies=("",), qr=None, tax_note=""):
                     T(120, top + 18 + 22 * i, s, 17, R, maxw=1400)
                 T(120, 721, tax_note, 18, B, maxw=1400)
             T(120, 774, "Rupees.", 27, TB); T(237, 768, words(total), 25.5, R, maxw=1090)
-            T(1409, 762, "Total", 25, TB, al="r"); T(1484, 762, rs(total), 25, TR, al="c", maxw=112)
+            T(1409, 764, "TOTAL", 32, TB, al="r"); T(1484, 764, rs(total), 32, TB, al="c", maxw=112)   # bada aur bold
             # bank
             X(122, 798, 575, 1077, 18, 2.4, BLACK)
             for yb, lab, key in ((855, "Bank Details : ", "BANK_NAME"), (921, "Branch  : ", "BANK_BRANCH"), (987, "A/C.No. : ", "BANK_AC"), (1053, "IFSC CODE : ", "BANK_IFSC")):
